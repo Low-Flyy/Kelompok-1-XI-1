@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Presentasi - Jaringan Komputer & Internet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="brand">Presentasi: <strong>Jaringan Komputer & Internet</strong></div>
+    </strong></div>
+    <div class="controls">
+      <button id="prevBtn" class="ctrl">◀ Sebelumnya</button>
+      <button id="nextBtn" class="ctrl">Berikutnya ▶</button>
+    </div>
+  </div>
+
+  <main class="stage">
+    <section id="topologi" class="slide" data-duration="5">
+      <h1>Topologi Komputer</h1>
+      <p class="lead">Topologi komputer menjelaskan tata letak hubungan fisik dan logis antara perangkat di sebuah jaringan. Bentuk topologi memengaruhi cara data mengalir, cara perangkat berkomunikasi, kemampuan jaringan untuk bertahan jika ada kerusakan, serta biaya pemasangan dan pemeliharaan.</p>
+
+      <h2>1. Pengertian lengkap</h2>
+      <p>Topologi fisik menggambarkan bagaimana kabel, switch, hub, dan perangkat lain disusun secara nyata di lapangan. Topologi logis menggambarkan bagaimana data berpindah antara perangkat — misalnya dalam topologi fisik bus, aliran data logis bisa menjadi berbasis siaran (broadcast). Memahami perbedaan fisik vs logis penting saat merancang jaringan karena dua topologi bisa sama secara fisik tetapi berbeda secara logis.</p>
+
+      <h2>2. Jenis-jenis topologi (penjelasan rinci & contoh)</h2>
+      <p><strong>Bus (Backbone):</strong> Satu kabel panjang menjadi jalur utama. Setiap perangkat 'mendengarkan' lalu memproses data yang ditujukan padanya. Contoh: instalasi jaringan awal pada kantor kecil atau instalasi sensor sederhana. Kelemahan utama adalah collision (tabrakan paket) ketika banyak perangkat mengirim bersamaan — hal ini menurunkan throughput. Ketika kabel utama putus, seluruh segmen dapat terputus.</p>
+
+      <p><strong>Star (Bintang):</strong> Semua node terhubung ke perangkat pusat (hub atau switch). Kalau satu kabel pengguna putus, hanya pengguna tersebut yang terdampak; kalau switch pusat rusak, seluruh jaringan lumpuh. Oleh karena itu pada implementasi penting diterapkan redundansi pada perangkat pusat (mis. dual-switch atau stacking) di lingkungan produksi.</p>
+
+      <p><strong>Ring (Cincin):</strong> Node tersusun melingkar; data mengalir satu arah atau kedua arah tergantung implementasi. Beberapa implementasi ring menggunakan mekanisme token untuk menghindari collision (token ring). Pada praktik modern, ring digunakan pada beberapa bagian jaringan MAN/WAN karena deterministik dan mudah untuk traffic engineering bila dipasangkan dengan protokol pemulihan.</p>
+
+      <p><strong>Mesh:</strong> Setiap node memiliki beberapa jalur ke node lain. Pada full mesh, setiap node berhubungan langsung ke semua node — memberikan toleransi kesalahan tinggi. Mesh cocok untuk koneksi antar-router di internet dan backbone data center (spine-leaf adalah bentuk hybrid/mesh). Kelemahan: biaya kabel & port lebih besar, konfigurasi routing lebih kompleks.</p>
+
+      <p><strong>Hybrid:</strong> Kombinasi dua atau lebih topologi dasar. Misalnya gedung kampus bisa menggunakan topologi star di tiap lantai, dan backbone antar-lantai berupa ring atau mesh untuk redundansi.</p>
+
+      <h2>3. Kriteria pemilihan topologi</h2>
+      <p>Pemilihan topologi bergantung pada: jumlah node, kebutuhan ketersediaan (uptime), anggaran, kemudahan manajemen, dan kebutuhan performa. Untuk jaringan rumah/kelas, topologi star (melalui router/wifi) sudah mencukupi. Untuk jaringan skala perusahaan, hybrid (dengan spine-leaf / core-aggregation-access) adalah umum untuk mengoptimalkan skalabilitas dan redundansi.</p>
+
+      <h2>4. Contoh nyata & studi kasus singkat</h2>
+      <p>Bayangkan sebuah kantor 50 orang — solusi hemat biaya merupakan star dengan switch terpusat di ruang server. Untuk kantor 500+ atau data center, biasanya dipakai arsitektur spine-leaf (varian dari mesh/hybrid) untuk memastikan setiap server dapat berkomunikasi dengan latensi rendah dan jalur redundan. Pilihan perangkat, kabel (UTP cat5e/cat6 atau fiber), dan layout fisik mengikuti topologi yang dipilih.</p>
+
+      <details>
+        <summary>Design By:Brezt.Gt</summary>
+    </section>
+
+    <section id="model" class="slide" data-duration="5">
+      <h1>Model Jaringan Komputer</h1>
+      <p class="lead">Model jaringan (layered models) membantu kita memecah proses komunikasi menjadi bagian-bagian yang lebih kecil agar lebih mudah dipahami, dikembangkan, dan ditroubleshoot. Dua model yang sering dipelajari adalah OSI (7 lapis) dan TCP/IP (4 lapis).</p>
+
+      <h2>1. OSI Model — uraian tiap lapis</h2>
+      <ol>
+        <li><strong>Physical (Lapisan Fisik):</strong> Berkaitan dengan media fisik — kabel tembaga, serat optik, sinyal listrik/optik. Spesifikasi listrik, voltase, connector (RJ-45), dan kecepatan fisik berada di lapisan ini.</li>
+        <li><strong>Data Link:</strong> Mengurus framing, MAC addressing, dan error detection pada link fisik. Switch bekerja pada lapisan ini. Protocol contoh: Ethernet (802.3), PPP.</li>
+        <li><strong>Network:</strong> Bertanggung jawab untuk pengalamatan logis dan routing (contoh: IP). Router beroperasi di lapisan ini dan memutuskan jalur terbaik untuk mengantarkan paket antar jaringan.</li>
+        <li><strong>Transport:</strong> Mengatur komunikasi end-to-end; menyediakan fungsi reliable delivery (TCP) atau best-effort/low-latency delivery (UDP). Transport memastikan data sampai ke aplikasi yang tepat dengan mekanisme segmentasi, retransmission, dan kontrol aliran.</li>
+        <li><strong>Session:</strong> Mengelola sesi komunikasi antar aplikasi — pengaturan koneksi, pemeliharaan dialog, sinkronisasi.</li>
+        <li><strong>Presentation:</strong> Format data, enkripsi, kompresi — memastikan data yang dikirim dapat dimengerti oleh penerima (mis. konversi karakter, TLS enkripsi pada HTTPs).</li>
+        <li><strong>Application:</strong> Layer paling atas yang berinteraksi dengan aplikasi pengguna: HTTP, SMTP, FTP, DNS, dll.</li>
+      </ol>
+
+      <h2>2. TCP/IP Model — pendekatan praktis</h2>
+      <p>Model TCP/IP lebih ringkas dan merefleksikan stack yang dipakai di Internet. Lapisan Application (HTTP, SMTP, DNS), Transport (TCP/UDP), Internet (IP), dan Link/Network Interface (Ethernet, Wi-Fi).</p>
+
+      <h2>3. Contoh alur end-to-end (kasus buka situs)</h2>
+      <p>1) <em>DNS lookup:</em> Browser meminta alamat IP untuk nama domain — ini melibatkan client DNS resolver dan server DNS (lapisan aplikasi). 2) <em>TCP handshake:</em> Client melakukan SYN, server SYN-ACK, client ACK (lapisan transport) untuk membuka sesi. 3) <em>Pengiriman HTTP request:</em> Permintaan dikemas, dipecah jadi segmen TCP, diberi header IP, lalu dibingkai oleh frame link dan dikirim melalui kabel/wifi (lapisan network, link, physical). 4) Server menanggapi dan data diformat sesuai protokol aplikasi (lapisan presentation/application).</p>
+
+      <h2>4. Mengapa pemahaman model penting?</h2>
+      <p>Jika terjadi masalah, model membantu menentukan lokasi masalah: misal jika koneksi tidak terbentuk sama sekali (masalah di Physical/Data Link), jika ping berhasil tapi aplikasi gagal (mungkin masalah di Application atau Transport), atau jika ada masalah rute (Network). Contoh troubleshooting: lakukan ping -> traceroute -> periksa MAC table di switch -> analisa logs aplikasi.</p>
+
+      <details>
+        <summary>Design By:@Brezt.Gt</summary>
+      </details>
+    </section>
+
+    <section id="transmisi" class="slide" data-duration="5">
+      <h1>Transmisi Data</h1>
+      <p class="lead">Transmisi membahas bagaimana informasi (bit) dikodekan, dimodulasi, dan dikirim melalui berbagai media. Di sini kita melihat mode transmisi, jenis media, teknik modulasi, serta masalah nyata dan solusi teknisnya.</p>
+
+      <h2>1. Mode transmisi: simplex, half-duplex, full-duplex</h2>
+      <p>Mode transmisi menentukan arah komunikasi: <em>Simplex</em> (satu arah), <em>Half-duplex</em> (dua arah, tetapi bergantian), dan <em>Full-duplex</em> (dua arah simultan). Ethernet modern mendukung full-duplex, sehingga menghilangkan collision domain di link point-to-point.</p>
+
+      <h2>2. Media transmisi</h2>
+      <p><strong>Twisted pair (UTP/STP):</strong> Umum di ethernet, tersedia dalam kategori (Cat5e, Cat6, Cat6a) yang menentukan bandwidth maksimal. <strong>Coaxial:</strong> dulu umum untuk kabel TV dan beberapa jaringan LAN lama. <strong>Fiber optik:</strong> Menggunakan pulsa cahaya lewat serat kaca/plastik, menawarkan bandwidth sangat tinggi, latensi rendah, dan jangkauan jauh tanpa repetisi. <strong>Nirkabel (Wi-Fi, seluler):</strong> Praktis tapi rentan interferensi, fading, dan memiliki isu keamanan serta pembagian spektrum frekuensi.</p>
+
+      <h2>3. Teknik modulasi & encoding</h2>
+      <p>Pada transmisi digital lewat media analog, sinyal dikodekan menggunakan teknik modulasi: ASK/FSK/PSK dan kombinasi seperti QAM (Quadrature Amplitude Modulation). Selain itu, encoding pada link (mis. NRZ, Manchester, 8b/10b) mempengaruhi sinkronisasi dan efisiensi spektrum. Di Wi-Fi modern, OFDM (Orthogonal Frequency Division Multiplexing) membagi kanal menjadi subcarrier untuk meningkatkan ketahanan terhadap multipath.</p>
+
+      <h2>4. Masalah umum & mitigasi</h2>
+      <ul>
+        <li><strong>Interferensi & noise:</strong> Gunakan shielding, ground yang baik, atau pindah ke fiber. Pada nirkabel, gunakan channel planning dan antena yang tepat.</li>
+        <li><strong>Packet loss:</strong> Diatasi oleh retransmission (TCP), FEC (Forward Error Correction), atau peningkatan kualitas link.</li>
+        <li><strong>Latency & jitter:</strong> Penting untuk aplikasi real-time (video conference, VoIP). Mitigasi dengan QoS, traffic shaping, dan CDN untuk konten distribusi.</li>
+        <li><strong>Bandwidth bottleneck:</strong> Upgrade link, implementasi load balancing, dan optimasi aplikasi (kompresi, caching).</li>
+      </ul>
+
+      <h2>5. Protokol & teknologi terkait</h2>
+      <p>Ethernet (802.3) sebagai teknologi link paling umum; Wi-Fi (802.11 family) untuk akses nirkabel dengan berbagai generasi (a/b/g/n/ac/ax) yang membawa peningkatan modulasi dan throughput. Layer transport (TCP/UDP), mekanisme ARQ (Automatic Repeat reQuest), serta protokol manajemen seperti SNMP untuk pemantauan, semuanya berperan dalam memastikan transmisi yang andal dan terkelola.</p>
+
+      <details>
+        <summary>Design By:@Brezt.Gt</summary>
+      </details>
+    </section>
+  </main>
+
+  <div id="presentOverlay" class="overlay" aria-hidden="true">
+    <div id="presentContent" class="presentContent"></div>
+    <div class="presentFooter"><span id="presentElapsed">00:00</span> • Target per bagian: 5 menit</div>
+    <button id="closePresent" class="closeBtn">✖</button>
+  </div>
+
+<script src="script.js"></script>
+</body>
+</html>

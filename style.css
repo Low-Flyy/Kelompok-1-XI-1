@@ -1,0 +1,37 @@
+/* Tema gelap keunguan - style.css */
+:root{
+  --bg:#0f0b18;
+  --panel:#181226;
+  --muted:#bfb9d9;
+  --accent:#8b63ff;
+  --accent-2:#5bdacf;
+  --card:#201934;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter, Poppins, sans-serif;background:linear-gradient(180deg,var(--bg),#0b0812);color:#eef0ff}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:linear-gradient(90deg,rgba(255,255,255,0.02),transparent);border-bottom:1px solid rgba(255,255,255,0.03)}
+.brand{font-family: 'Patrick Hand', cursive;color:var(--muted)}
+.controls .ctrl{margin-left:8px;padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--muted);cursor:pointer}
+.ctrl.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#041018;border:none}
+.stage{display:grid;grid-template-columns:1fr;align-items:start;padding:28px;min-height:calc(100vh - 64px)}
+.slide{max-width:980px;margin:12px auto;padding:26px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 12px 30px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.03);opacity:0;transform:translateY(8px) scale(0.995);pointer-events:none;transition:opacity .45s ease, transform .45s ease}
+.slide.active{opacity:1;transform:none;pointer-events:auto}
+h1{font-size:28px;margin:0 0 10px;color:var(--accent)}
+.lead{color:var(--muted);margin-top:0}
+h2{color:#d9c9ff;margin-top:18px}
+ul,ol{color:var(--muted);margin-left:18px}
+.notes{background:transparent;color:var(--muted);border-left:3px solid rgba(255,255,255,0.03);padding:8px}
+.overlay{display:none;position:fixed;inset:0;background:linear-gradient(180deg, rgba(10,6,18,0.95), rgba(3,2,6,0.95));align-items:center;justify-content:center;z-index:9999;padding:40px}
+.overlay[aria-hidden="false"]{display:flex}
+.presentContent{max-width:1100px;width:100%;background:transparent;color:#fff;font-family:'Patrick Hand', cursive;font-size:20px}
+.presentFooter{position:fixed;left:40px;bottom:34px;color:var(--muted);font-size:14px}
+.closeBtn{position:fixed;right:40px;bottom:34px;padding:8px 12px;border-radius:8px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.04);color:var(--muted);cursor:pointer}
+/* Responsive */
+@media (min-width:960px){
+  .stage{padding:40px}
+}
+@media (max-width:720px){
+  .slide{padding:18px}
+  .topbar{flex-direction:column;align-items:stretch;gap:8px}
+  .controls{display:flex;justify-content:flex-end}
+}
